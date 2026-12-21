@@ -33,6 +33,24 @@ payouts.
 | `suspicious` | boolean | `true` when abuse signals are detected. |
 | `suspicionReason` | string \| null | `duplicate_device` when flagged. |
 
+## Referral Statistics
+
+Referrers can view aggregated statistics for their own referrals via
+`GET /referrals/me/stats`. The endpoint is scoped to the authenticated user:
+the referrer is always derived from the access token, so a caller can never
+read another user's statistics.
+
+Response shape:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `invites` | number | Total referrals created by the current user. |
+| `signups` | number | Referrals that completed signup (non-suspicious). |
+| `earnedRewards` | number | Total rewards earned from the current user's referrals. |
+
+The endpoint is documented in the OpenAPI/Swagger spec alongside the other
+referral routes.
+
 ## Tests
 
 Referral validation is covered by tests asserting that:
